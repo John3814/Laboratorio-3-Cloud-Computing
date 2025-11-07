@@ -1,0 +1,18 @@
+service: calculadora-lambda
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: us-east-2
+
+functions:
+  operaciones:
+    handler: handler.operaciones
+    events:
+      - http:
+          path: calcular
+          method: post
+
+plugins:
+  - serverless-offline
+
